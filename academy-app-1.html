@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>کانون بعثت | سامانه ثبت‌نام آموزشگاه</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1F3A34; --paper:#FAF6EC; --card:#FFFFFF; --card-alt:#F0EBDD;
+    --ink:#1F2A28; --ink-soft:#3A362C; --muted:#8A8672; --line:#E4DEC9; --line2:#CFC6AE;
+    --gold:#E3A008; --green:#2E5147; --green-bg:#DCE7E2; --red:#C1443C; --red-bg:#F3D9D6;
+    --teal-muted:#9FB3AC;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:'Vazirmatn',sans-serif; background:var(--bg); color:var(--ink);
+    min-height:100vh;
+  }
+  header{padding:24px 20px 16px;}
+  .header-inner{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-icon{
+    width:36px;height:36px;border-radius:50%;background:var(--gold);
+    display:flex;align-items:center;justify-content:center;font-size:18px;
+  }
+  .brand h1{margin:0;font-size:17px;color:var(--paper);font-weight:700;}
+  .brand p{margin:2px 0 0;font-size:11px;color:var(--teal-muted);}
+  .tabs{max-width:760px;margin:16px auto 0;display:flex;gap:8px;overflow-x:auto;}
+  .tab{
+    display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+    font-size:13px;white-space:nowrap;border:1px solid #3E5850;background:transparent;
+    color:#CFC6AE;cursor:pointer;font-family:inherit;
+  }
+  .tab.active{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:700;}
+  main{max-width:760px;margin:0 auto;padding:0 16px 60px;}
+  .panel{background:var(--paper);border:1px solid var(--line2);border-radius:18px;padding:20px;}
+  .section{margin-bottom:28px;}
+  .section:last-child{margin-bottom:0;}
+  .section-title{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ink);margin:0 0 10px;}
+  .section-sub{font-size:12px;color:var(--muted);margin:2px 0 0;}
+  .notice{font-size:13px;padding:10px 12px;border-radius:10px;background:var(--card-alt);color:var(--ink-soft);margin-bottom:8px;}
+  .row-card{
+    display:flex;align-items:center;justify-content:space-between;font-size:13px;
+    padding:10px 12px;border-radius:10px;background:var(--card-alt);margin-bottom:8px;
+  }
+  .badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;}
+  .badge-done{background:var(--green-bg);color:var(--green);}
+  .badge-open{background:var(--gold);color:var(--bg);}
+  .badge-full{color:var(--red);font-weight:700;font-size:12px;}
+  .class-card{
+    position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px;margin-bottom:10px;
+  }
+  .class-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+  .class-num{
+    width:20px;height:20px;border-radius:50%;background:var(--bg);color:var(--gold);
+    font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .class-name{display:flex;align-items:center;gap:8px;}
+  .class-name span.title{font-size:13px;font-weight:700;color:var(--bg);}
+  .class-meta{font-size:11px;color:var(--muted);margin:4px 0 0 28px;}
+  .btn{
+    font-family:inherit;font-size:12px;font-weight:700;border:none;border-radius:8px;
+    padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;flex-shrink:0;
+  }
+  .btn-gold{background:var(--gold);color:var(--bg);}
+  .btn-dark{background:var(--bg);color:var(--paper);}
+  .btn-outline{background:transparent;border:1px solid #3E5850;color:var(--paper);}
+  .btn:disabled{opacity:.7;cursor:default;}
+  .registered-label{font-size:12px;font-weight:700;color:var(--green);}
+  .stamp{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    pointer-events:none;background:rgba(250,246,236,0.0);
+  }
+  .stamp-circle{
+    width:96px;height:96px;border-radius:50%;border:3px dashed var(--red);color:var(--red);
+    display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;
+    font-size:12.5px;transform:rotate(-12deg);background:rgba(250,246,236,0.92);
+    animation:stampIn .35s ease-out;
+  }
+  @keyframes stampIn{
+    0%{transform:scale(1.6) rotate(-12deg);opacity:0;}
+    60%{transform:scale(.95) rotate(-12deg);opacity:1;}
+    100%{transform:scale(1) rotate(-12deg);opacity:1;}
+  }
+  .cert-card{
+    display:flex;align-items:center;justify-content:space-between;background:var(--bg);
+    border-radius:12px;padding:12px 14px;margin-bottom:8px;
+  }
+  .cert-card p.title{margin:0;font-size:13px;font-weight:700;color:var(--paper);}
+  .cert-card p.sub{margin:2px 0 0;font-size:11px;color:var(--teal-muted);}
+  .cert-badge{
+    width:42px;height:42px;border-radius:50%;border:2px dashed var(--gold);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gold);font-size:16px;
+  }
+  .att-row{
+    width:100%;display:flex;align-items:center;justify-content:space-between;font-size:13px;
+    padding:9px 12px;border-radius:10px;background:var(--card-alt);border:none;font-family:inherit;
+    cursor:pointer;margin-bottom:6px;color:var(--ink-soft);
+  }
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .stat-card{background:var(--bg);border-radius:12px;padding:12px 14px;}
+  .stat-card.wide{grid-column:1 / -1;}
+  .stat-card p.label{margin:0;font-size:11px;color:var(--teal-muted);}
+  .stat-card p.value{margin:3px 0 0;font-size:15px;font-weight:700;color:var(--gold);}
+  .admin-row{
+    display:flex;align-items:center;justify-content:space-between;padding:9px 12px;
+    border-radius:10px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;font-size:13px;
+  }
+  .admin-row .left{display:flex;align-items:center;gap:8px;}
+  .admin-row .name{margin:0;font-size:13px;font-weight:700;color:var(--bg);}
+  .admin-row .meta{margin:2px 0 0;font-size:11px;color:var(--muted);}
+  .form-box{background:var(--card-alt);border-radius:12px;padding:14px;margin-top:10px;}
+  .form-box input{
+    width:100%;font-family:inherit;font-size:13px;padding:9px 12px;border-radius:8px;
+    border:1px solid var(--line2);background:var(--paper);margin-bottom:8px;outline:none;
+  }
+  .form-row{display:flex;gap:8px;}
+  .notice-input-row{display:flex;gap:8px;}
+  .notice-input-row input{
+    flex:1;font-family:inherit;font-size:13px;padding:9px 12px;border-radius:8px;
+    border:1px solid var(--line);background:var(--card);outline:none;
+  }
+  .empty{font-size:13px;color:var(--muted);}
+  .header-btn{display:flex;align-items:center;gap:4px;}
+  .overlay{
+    position:fixed;inset:0;background:rgba(31,58,52,0.55);display:flex;align-items:center;
+    justify-content:center;padding:20px;z-index:50;
+  }
+  .modal{
+    background:var(--paper);border-radius:16px;padding:20px;width:100%;max-width:340px;
+    border:1px solid var(--line2);
+  }
+  .modal h3{margin:0 0 4px;font-size:15px;color:var(--bg);}
+  .modal p.sub{margin:0 0 14px;font-size:12px;color:var(--muted);}
+  .modal input{
+    width:100%;font-family:inherit;font-size:13px;padding:10px 12px;border-radius:8px;
+    border:1px solid var(--line2);background:var(--card);margin-bottom:10px;outline:none;
+  }
+  .modal-actions{display:flex;gap:8px;margin-top:4px;}
+  .modal-actions .btn{flex:1;justify-content:center;padding:9px;}
+  .success-box{
+    display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 0 4px;
+  }
+  .success-icon{
+    width:56px;height:56px;border-radius:50%;background:var(--green-bg);color:var(--green);
+    display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:12px;
+  }
+  .success-box h3{margin:0 0 4px;font-size:15px;color:var(--bg);}
+  .success-box p{margin:0;font-size:12px;color:var(--muted);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">📖</div>
+      <div>
+        <h1>کانون بعثت</h1>
+        <p>سامانه ثبت‌نام و مدیریت کلاس‌ها (نسخه دمو)</p>
+        <p style="margin:4px 0 0;font-size:11px;color:var(--gold);">شماره حساب: ۶۱۰۴-۳۳۷۸-۱۲۳۴-۵۶۷۸ (بانک ملی)</p>
+      </div>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+</header>
+
+<main>
+  <div class="panel" id="panel"></div>
+</main>
+
+<div id="modalRoot"></div>
+
+<script>
+/* ================= DATA (JSON) ================= */
+let DATA = {
+  classes: [
+    { id:1, name:"نقاشی و طراحی پایه", teacher:"خانم رضایی", schedule:"شنبه و دوشنبه، ساعت ۱۶", capacity:12, enrolled:8, price:850000, status:"در حال ثبت‌نام" },
+    { id:2, name:"زبان انگلیسی کودکان", teacher:"آقای احمدی", schedule:"یکشنبه و سه‌شنبه، ساعت ۱۷:۳۰", capacity:15, enrolled:15, price:1200000, status:"تکمیل ظرفیت" },
+    { id:3, name:"رباتیک مقدماتی", teacher:"خانم رضایی", schedule:"پنج‌شنبه، ساعت ۱۰", capacity:10, enrolled:4, price:1500000, status:"در حال ثبت‌نام" },
+    { id:4, name:"خوشنویسی", teacher:"آقای کریمی", schedule:"جمعه، ساعت ۹", capacity:10, enrolled:10, price:700000, status:"پایان‌یافته" },
+    { id:5, name:"هوش مصنوعی", teacher:"آقای حق‌دوست و آقای نیک‌بخت", schedule:"شنبه و سه‌شنبه، ساعت ۱۸", capacity:14, enrolled:6, price:1800000, status:"در حال ثبت‌نام" }
+  ],
+  myClassIds: [4],
+  notices: [
+    { id:1, text:"شهریه ترم جدید تا پایان ماه با ۱۰٪ تخفیف قابل پرداخت است." },
+    { id:2, text:"کلاس خوشنویسی با موفقیت به پایان رسید، گواهی صادر شد." }
+  ],
+  attendance: {},
+  studentName: "علی محمدی",
+  demoStudents: ["علی محمدی","سارا احمدی","نیما کریمی","مریم رضایی"]
+};
+
+let role = "student";
+let payingId = null;
+let stampClassId = null;
+let registerFormId = null;
+let successClassId = null;
+let regForm = { name:'', nationalId:'', mobile:'' };
+
+const tabsEl = document.getElementById('tabs');
+const panelEl = document.getElementById('panel');
+const modalRoot = document.getElementById('modalRoot');
+
+/* ================= HELPERS ================= */
+function fmt(n){ return n.toLocaleString('fa-IR'); }
+
+function renderTabs(){
+  const tabs = [
+    {key:'student', label:'دانش‌آموز/والد'},
+    {key:'teacher', label:'مربی'},
+    {key:'admin', label:'مدیریت'}
+  ];
+  tabsEl.innerHTML = tabs.map(t =>
+    `<button class="tab ${role===t.key?'active':''}" onclick="setRole('${t.key}')">${t.label}</button>`
+  ).join('');
+}
+
+function setRole(r){ role = r; render(); }
+window.setRole = setRole;
+
+function render(){
+  renderTabs();
+  if(role==='student') panelEl.innerHTML = studentPanel();
+  else if(role==='teacher') panelEl.innerHTML = teacherPanel();
+  else panelEl.innerHTML = adminPanel();
+  renderModal();
+}
+
+function renderModal(){
+  if(registerFormId !== null){
+    const c = DATA.classes.find(x => x.id === registerFormId);
+    modalRoot.innerHTML = `
+      <div class="overlay" onclick="closeRegisterForm(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+          <h3>ثبت‌نام در ${c.name}</h3>
+          <p class="sub">لطفاً اطلاعات زیر را برای ثبت‌نام تکمیل کن.</p>
+          <input placeholder="نام و نام خانوادگی" value="${regForm.name}" oninput="updateRegForm('name', this.value)">
+          <input placeholder="کد ملی" value="${regForm.nationalId}" oninput="updateRegForm('nationalId', this.value)" maxlength="10">
+          <input placeholder="شماره موبایل" value="${regForm.mobile}" oninput="updateRegForm('mobile', this.value)" maxlength="11">
+          <div class="modal-actions">
+            <button class="btn btn-outline" style="color:var(--bg);border:1px solid var(--line2);" onclick="closeRegisterForm()">انصراف</button>
+            <button class="btn btn-gold" ${payingId===registerFormId?'disabled':''} onclick="submitRegistration()">
+              ${payingId===registerFormId ? '⏳ در حال ثبت' : '💳 ثبت‌نام و پرداخت'}
+            </button>
+          </div>
+        </div>
+      </div>`;
+  } else if(successClassId !== null){
+    const c = DATA.classes.find(x => x.id === successClassId);
+    modalRoot.innerHTML = `
+      <div class="overlay" onclick="closeSuccess(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+          <div class="success-box">
+            <div class="success-icon">✔</div>
+            <h3>با موفقیت انجام شد</h3>
+            <p>ثبت‌نام شما در «${c.name}» با موفقیت ثبت و پرداخت شد.</p>
+          </div>
+          <div class="modal-actions" style="margin-top:16px;">
+            <button class="btn btn-dark" style="width:100%;" onclick="closeSuccess()">باشه</button>
+          </div>
+        </div>
+      </div>`;
+  } else {
+    modalRoot.innerHTML = '';
+  }
+}
+
+/* ================= STUDENT PANEL ================= */
+function studentPanel(){
+  const myClasses = DATA.classes.filter(c => DATA.myClassIds.includes(c.id));
+  const activeMyClasses = myClasses.filter(c => c.status !== 'پایان‌یافته');
+  const completed = myClasses.filter(c => c.status === 'پایان‌یافته');
+
+  let html = `
+    <div class="section">
+      <p class="section-title">🔔 اطلاعیه‌ها</p>
+      ${DATA.notices.map(n => `<div class="notice">${n.text}</div>`).join('')}
+    </div>
+
+    <div class="section">
+      <p class="section-title">✅ کلاس‌های من</p>
+      ${activeMyClasses.length === 0 ? '<p class="empty">هنوز در کلاسی ثبت‌نام نکرده‌ای.</p>' :
+        activeMyClasses.map(c => `
+          <div class="row-card">
+            <span>${c.name}</span>
+            <span class="badge badge-open">${c.status}</span>
+          </div>`).join('')}
+    </div>
+
+    <div class="section">
+      <p class="section-title">📚 کلاس‌های قابل ثبت‌نام</p>
+      ${DATA.classes.filter(c => c.status !== 'پایان‌یافته').map((c, idx) => {
+        const isMine = DATA.myClassIds.includes(c.id);
+        const isFull = c.enrolled >= c.capacity;
+        const paying = payingId === c.id;
+        let actionHtml = '';
+        if(isMine){
+          actionHtml = `<span class="registered-label">ثبت‌نام شده</span>`;
+        } else if(isFull){
+          actionHtml = `<span class="badge-full">تکمیل ظرفیت</span>`;
+        } else {
+          actionHtml = `<button class="btn btn-gold" onclick="openRegisterForm(${c.id})">
+              💳 ثبت‌نام و پرداخت
+            </button>`;
+        }
+        return `
+          <div class="class-card">
+            ${stampClassId === c.id ? `<div class="stamp"><div class="stamp-circle">ثبت‌نام موفق</div></div>` : ''}
+            <div class="class-top">
+              <div>
+                <div class="class-name">
+                  <span class="class-num">${idx+1}</span>
+                  <span class="title">${c.name}</span>
+                </div>
+                <p class="class-meta">مربی: ${c.teacher} · ${c.schedule}</p>
+                <p class="class-meta">ظرفیت: ${c.enrolled} از ${c.capacity} · شهریه: ${fmt(c.price)} تومان</p>
+              </div>
+              ${actionHtml}
+            </div>
+          </div>`;
+      }).join('')}
+    </div>
+  `;
+
+  if(completed.length > 0){
+    html += `
+      <div class="section">
+        <p class="section-title">🏅 گواهی‌های من</p>
+        ${completed.map(c => `
+          <div class="cert-card">
+            <div>
+              <p class="title">گواهی دوره ${c.name}</p>
+              <p class="sub">به نام ${DATA.studentName}</p>
+            </div>
+            <div class="cert-badge">🏅</div>
+          </div>`).join('')}
+      </div>`;
+  }
+
+  return html;
+}
+
+function openRegisterForm(id){
+  registerFormId = id;
+  regForm = { name:'', nationalId:'', mobile:'' };
+  render();
+}
+window.openRegisterForm = openRegisterForm;
+
+function closeRegisterForm(e){
+  if(e) e.stopPropagation();
+  registerFormId = null;
+  render();
+}
+window.closeRegisterForm = closeRegisterForm;
+
+function updateRegForm(field, value){ regForm[field] = value; }
+window.updateRegForm = updateRegForm;
+
+function closeSuccess(e){
+  if(e) e.stopPropagation();
+  successClassId = null;
+  render();
+}
+window.closeSuccess = closeSuccess;
+
+function submitRegistration(){
+  if(!regForm.name.trim() || !regForm.nationalId.trim() || !regForm.mobile.trim()){
+    alert('لطفاً همه فیلدها را تکمیل کن.');
+    return;
+  }
+  const id = registerFormId;
+  payingId = id;
+  render();
+  setTimeout(() => {
+    const c = DATA.classes.find(x => x.id === id);
+    c.enrolled += 1;
+    DATA.myClassIds.push(id);
+    payingId = null;
+    registerFormId = null;
+    successClassId = id;
+    render();
+  }, 1100);
+}
+window.submitRegistration = submitRegistration;
+
+/* ================= TEACHER PANEL ================= */
+function teacherPanel(){
+  const teacherClasses = DATA.classes;
+  let html = `
+    <div class="section">
+      <p class="section-title">📚 همه کلاس‌ها</p>
+      <p class="section-sub">${teacherClasses.length} کلاس فعال در آموزشگاه</p>
+    </div>
+  `;
+
+  teacherClasses.forEach(c => {
+    const students = DATA.demoStudents.slice(0, Math.min(4, c.enrolled) || 2);
+    html += `
+      <div class="section">
+        <div class="row-card" style="background:var(--card);border:1px solid var(--line);flex-direction:column;align-items:flex-start;">
+          <p style="margin:0;font-size:13px;font-weight:700;color:var(--bg);">${c.name}</p>
+          <p style="margin:4px 0 0;font-size:11px;color:var(--muted);">مربی: ${c.teacher} · ${c.schedule} · ${c.enrolled} دانش‌آموز</p>
+        </div>
+        <p class="section-title" style="margin-top:10px;font-size:12px;color:var(--green);">📋 حضور و غیاب امروز</p>
+        ${students.length === 0 ? '<p class="empty">هنوز دانش‌آموزی ثبت‌نام نکرده است.</p>' : ''}
+        ${students.map(s => {
+          const key = `${c.id}-${s}`;
+          const present = DATA.attendance[key] !== undefined ? DATA.attendance[key] : true;
+          return `
+            <button class="att-row" onclick="toggleAttendance(${c.id}, '${s}')">
+              <span>${s}</span>
+              <span class="badge ${present?'badge-done':''}" style="${present?'':'background:var(--red-bg);color:var(--red);'}">${present?'حاضر':'غایب'}</span>
+            </button>`;
+        }).join('')}
+      </div>`;
+  });
+
+  return html;
+}
+
+function toggleAttendance(classId, student){
+  const key = `${classId}-${student}`;
+  const current = DATA.attendance[key] !== undefined ? DATA.attendance[key] : true;
+  DATA.attendance[key] = !current;
+  render();
+}
+window.toggleAttendance = toggleAttendance;
+
+/* ================= ADMIN PANEL ================= */
+let showAddClass = false;
+let newClassDraft = { name:'', teacher:'', schedule:'', capacity:'', price:'' };
+
+function adminPanel(){
+  const totalRevenue = DATA.classes.reduce((s,c) => s + c.enrolled*c.price, 0);
+  const totalStudents = DATA.classes.reduce((s,c) => s + c.enrolled, 0);
+
+  let html = `
+    <div class="section">
+      <div class="stat-grid">
+        <div class="stat-card"><p class="label">تعداد کلاس‌ها</p><p class="value">${DATA.classes.length}</p></div>
+        <div class="stat-card"><p class="label">مجموع دانش‌آموزان</p><p class="value">${totalStudents}</p></div>
+        <div class="stat-card wide"><p class="label">درآمد ثبت‌شده</p><p class="value">${fmt(totalRevenue)} تومان</p></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <p class="section-title">📚 مدیریت کلاس‌ها</p>
+        <button class="btn btn-gold" onclick="toggleAddClass()">${showAddClass ? '✕ بستن' : '+ کلاس جدید'}</button>
+      </div>
+      ${showAddClass ? `
+        <div class="form-box">
+          <input placeholder="نام کلاس" value="${newClassDraft.name}" oninput="updateDraft('name', this.value)">
+          <input placeholder="نام مربی" value="${newClassDraft.teacher}" oninput="updateDraft('teacher', this.value)">
+          <input placeholder="زمان برگزاری" value="${newClassDraft.schedule}" oninput="updateDraft('schedule', this.value)">
+          <div class="form-row">
+            <input placeholder="ظرفیت" type="number" value="${newClassDraft.capacity}" oninput="updateDraft('capacity', this.value)">
+            <input placeholder="شهریه (تومان)" type="number" value="${newClassDraft.price}" oninput="updateDraft('price', this.value)">
+          </div>
+          <button class="btn btn-dark" style="width:100%;justify-content:center;padding:9px;" onclick="addClass()">افزودن کلاس</button>
+        </div>` : ''}
+
+      <div style="margin-top:12px;">
+        ${DATA.classes.map((c, idx) => `
+          <div class="admin-row">
+            <div class="left">
+              <span class="class-num">${idx+1}</span>
+              <div>
+                <p class="name">${c.name}</p>
+                <p class="meta">${c.teacher} · ${c.enrolled}/${c.capacity} نفر</p>
+              </div>
+            </div>
+            <span class="badge ${c.status==='پایان‌یافته'?'badge-done':''}" style="${c.status==='پایان‌یافته'?'':'background:var(--card-alt);color:var(--ink-soft);'}">${c.status}</span>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="section">
+      <p class="section-title">🔔 ارسال اطلاعیه</p>
+      <div class="notice-input-row">
+        <input id="noticeInput" placeholder="متن اطلاعیه...">
+        <button class="btn btn-gold" onclick="addNotice()">ارسال</button>
+      </div>
+      <div style="margin-top:10px;">
+        ${DATA.notices.slice(0,3).map(n => `<div class="notice">${n.text}</div>`).join('')}
+      </div>
+    </div>
+  `;
+  return html;
+}
+
+function toggleAddClass(){ showAddClass = !showAddClass; render(); }
+window.toggleAddClass = toggleAddClass;
+
+function updateDraft(field, value){ newClassDraft[field] = value; }
+window.updateDraft = updateDraft;
+
+function addClass(){
+  if(!newClassDraft.name.trim() || !newClassDraft.teacher.trim()) return;
+  DATA.classes.push({
+    id: Date.now(),
+    name: newClassDraft.name,
+    teacher: newClassDraft.teacher,
+    schedule: newClassDraft.schedule || "زمان نامشخص",
+    capacity: Number(newClassDraft.capacity) || 10,
+    enrolled: 0,
+    price: Number(newClassDraft.price) || 0,
+    status: "در حال ثبت‌نام"
+  });
+  newClassDraft = { name:'', teacher:'', schedule:'', capacity:'', price:'' };
+  showAddClass = false;
+  render();
+}
+window.addClass = addClass;
+
+function addNotice(){
+  const input = document.getElementById('noticeInput');
+  const text = input.value.trim();
+  if(!text) return;
+  DATA.notices.unshift({ id: Date.now(), text });
+  render();
+}
+window.addNotice = addNotice;
+
+/* ================= INIT ================= */
+render();
+</script>
+</body>
+</html>
